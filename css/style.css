@@ -1,0 +1,215 @@
+/*
+ * style.css — Estilos do Cartão de Esboço.
+ * Mobile-first; quebras para tablet em retrato (>=600px) e paisagem (>=900px).
+ * Modo Tribuna: tema escuro obrigatório, alto contraste, zero distração.
+ * Variáveis de ritmo: verde/neutro, amarelo (últimos 20%), vermelho discreto (passou do tempo).
+ */
+:root {
+  --bg: #f5f5f2;
+  --fg: #1a1a1a;
+  --panel: #ffffff;
+  --border: #d8d8d2;
+  --muted: #6b6b6b;
+  --accent: #1a7f4d;
+  --accent-soft: #e6f3ec;
+  --danger: #b33a26;
+  --warn: #8a6d00;
+
+  /* Tribuna (tema escuro de alto contraste) */
+  --t-bg: #0d0d0d;
+  --t-fg: #f2f2f2;
+  --t-muted: #9e9e9e;
+  --t-border: #333333;
+  --t-green: #4ade80;
+  --t-yellow: #e6b417;
+  --t-red: #ff5c47;
+
+  --font-base: 16px;
+  --tribuna-font: 22px;
+  --radius: 10px;
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+/* Garante que o atributo hidden (e a classe .hidden) sempre escondam o elemento,
+   mesmo quando uma regra author display:flex/block tentar sobrescrever. */
+[hidden] { display: none !important; }
+.hidden { display: none !important; }
+
+html, body { height: 100%; }
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: var(--font-base);
+  color: var(--fg);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- utilidades ---------- */
+.screen { display: none; }
+.screen.active { display: flex; flex-direction: column; height: 100dvh; }
+
+button { font-family: inherit; touch-action: manipulation; }
+
+.btn {
+  border: 1px solid var(--border);
+  background: var(--panel);
+  color: var(--fg);
+  border-radius: var(--radius);
+  padding: 8px 12px;
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+.btn:active { transform: scale(0.97); }
+.btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+.btn-secondary { background: transparent; }
+.btn-small { font-size: 0.8rem; padding: 6px 10px; }
+
+/* ---------- barra superior comum ---------- */
+.topbar {
+  display: flex; align-items: center; gap: 8px;
+  padding: 10px 14px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+.topbar h1 { font-size: 1.1rem; margin: 0; flex: 1; }
+.topbar-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+
+.screen-body { flex: 1; overflow-y: auto; padding: 14px; }
+
+/* ---------- biblioteca ---------- */
+.library-header { margin-bottom: 12px; }
+.sketch-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.sketch-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.sketch-card-title { font-weight: 600; font-size: 1rem; margin: 0 0 4px; word-break: break-word; }
+.sketch-card-meta { font-size: 0.78rem; color: var(--muted); display: flex; gap: 10px; flex-wrap: wrap; }
+.sketch-card-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+.empty-state { color: var(--muted); text-align: center; margin-top: 40px; }
+
+/* ---------- editor ---------- */
+.editor-body { display: flex; flex-direction: column; gap: 14px; padding-bottom: 60px; }
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field-label { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.5px; color: var(--muted); }
+#edit-title {
+  padding: 10px; font-size: 1rem; border: 1px solid var(--border); border-radius: var(--radius);
+}
+.section-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 10px;
+  display: flex; flex-direction: column; gap: 8px;
+  margin-bottom: 10px;
+}
+.section-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.section-name-input { flex: 2 1 120px; padding: 8px; font-size: 0.9rem; border: 1px solid var(--border); border-radius: 6px; }
+.section-time-input { width: 70px; padding: 8px; font-size: 0.9rem; border: 1px solid var(--border); border-radius: 6px; text-align: center; }
+.section-notes { width: 100%; min-height: 70px; padding: 8px; font-size: 0.88rem; border: 1px solid var(--border); border-radius: 6px; resize: vertical; font-family: inherit; }
+.section-move-btns { display: inline-flex; gap: 4px; }
+.section-remove { color: var(--danger); border-color: var(--danger); }
+.total-time {
+  position: sticky; bottom: 0; background: var(--panel); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 10px; text-align: center; font-size: 1rem;
+  box-shadow: 0 -2px 8px rgba(0,0,0,0.08);
+}
+.total-time strong { font-size: 1.3rem; color: var(--accent); }
+
+.notes-help { font-size: 0.72rem; color: var(--muted); }
+
+/* ---------- Tribuna ---------- */
+.tribuna { background: var(--t-bg); color: var(--t-fg); }
+.tribuna-top {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 8px 12px; border-bottom: 1px solid var(--t-border);
+}
+.font-controls { display: flex; gap: 6px; }
+.font-btn { background: #222; color: var(--t-fg); border-color: #444; min-width: 44px; }
+
+/* Barra/borda superior discreta com cronômetros */
+.tribuna-strip {
+  display: flex; border-bottom: 1px solid var(--t-border);
+  background: #141414;
+}
+.strip-block {
+  flex: 1; padding: 6px 8px; text-align: center; min-width: 0;
+  border-right: 1px solid var(--t-border);
+}
+.strip-block:last-child { border-right: none; }
+.strip-label { display: block; font-size: 0.6rem; text-transform: uppercase; letter-spacing: 1px; color: var(--t-muted); }
+.strip-value { display: block; font-size: 0.72rem; color: var(--t-fg); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.strip-timer { display: block; font-size: 1rem; font-weight: 700; }
+/* borda discreta de ritmo na barra superior: cor muda conforme o ritmo */
+.strip-pace-border { border-top: 3px solid var(--t-green); }
+.strip-pace-border.warning { border-top-color: var(--t-yellow); }
+.strip-pace-border.overtime { border-top-color: var(--t-red); }
+
+.tribuna-body {
+  flex: 1; overflow-y: auto; padding: 16px 18px;
+  display: flex; flex-direction: column;
+  font-size: var(--tribuna-font);
+}
+.block-content {
+  flex: 1; white-space: pre-wrap; word-break: break-word; line-height: 1.5;
+}
+.block-content mark { background: #3a2a00; color: var(--t-fg); border-radius: 3px; padding: 0 3px; }
+/* borda sutil de ritmo no conteúdo (verde normal / amarelo aviso / vermelho passou) */
+.block-content.pace-normal { border-left: 4px solid var(--t-green); padding-left: 12px; }
+.block-content.pace-warning { border-left: 4px solid var(--t-yellow); padding-left: 12px; }
+.block-content.pace-overtime { border-left: 4px solid var(--t-red); padding-left: 12px; }
+.block-content strong { color: #fff; }
+.block-content em { color: var(--t-muted); }
+.block-name-head { font-size: 1.2em; font-weight: 700; color: var(--t-green); margin-bottom: 10px; }
+
+.next-preview {
+  margin-top: 14px; padding-top: 10px; border-top: 1px dashed var(--t-border);
+  font-size: 0.75em; color: var(--t-muted);
+}
+.next-label { text-transform: uppercase; letter-spacing: 1px; font-size: 0.6em; }
+
+/* controles grandes na base */
+.tribuna-controls { border-top: 1px solid var(--t-border); padding: 10px; background: #141414; }
+.controls-row { display: flex; gap: 10px; justify-content: center; margin-bottom: 8px; }
+.big-btn {
+  flex: 1; min-height: 56px; font-size: 1.4rem; background: #222; color: var(--t-fg);
+  border: 1px solid #444; border-radius: var(--radius);
+}
+.play-btn { background: var(--accent); border-color: var(--accent); color: #fff; font-size: 1.2rem; }
+.play-btn.paused { background: #444; border-color: #555; }
+.small-btn { padding: 10px 14px; background: #222; color: var(--t-fg); border: 1px solid #444; border-radius: var(--radius); font-size: 0.85rem; }
+
+/* gaveta de seções */
+.sections-drawer {
+  position: fixed; inset: 0; background: rgba(10,10,10,0.92); z-index: 20;
+  display: flex; flex-direction: column; overflow-y: auto; padding: 14px;
+}
+.drawer-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.drawer-list { list-style: none; margin: 0; padding: 0; }
+.drawer-item {
+  padding: 12px; border-bottom: 1px solid var(--t-border); display: flex; justify-content: space-between; align-items: center; gap: 8px;
+}
+.drawer-item.active { border-left: 4px solid var(--t-green); background: #1a1a1a; }
+.drawer-item button { font-size: 0.75rem; padding: 6px 10px; }
+
+/* ---------- tablet retrato (>=600px) ---------- */
+@media (min-width: 600px) {
+  :root { --font-base: 16px; --tribuna-font: 26px; }
+  .sketch-list { grid-template-columns: repeat(2, 1fr); }
+  .section-card { flex-direction: row; flex-wrap: wrap; align-items: flex-start; }
+  .section-notes { min-height: 60px; }
+}
+
+/* ---------- tablet paisagem / desktop pequeno (>=900px) ---------- */
+@media (min-width: 900px) {
+  :root { --tribuna-font: 30px; }
+  .sketch-list { grid-template-columns: repeat(3, 1fr); }
+  .tribuna-strip .strip-timer { font-size: 1.2rem; }
+}

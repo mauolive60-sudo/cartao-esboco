@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#121212">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Cartão de Esboço</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon.svg">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- ==================== TELA: BIBLIOTECA ==================== -->
+  <section id="screen-library" class="screen active" data-screen="library">
+    <header class="topbar">
+      <h1>Cartão de Esboço</h1>
+      <div class="topbar-actions">
+        <button type="button" id="btn-export" class="btn btn-small" title="Exportar todos">Exportar .json</button>
+        <button type="button" id="btn-import" class="btn btn-small" title="Importar arquivo">Importar .json</button>
+        <input type="file" id="import-file" accept=".json,application/json" hidden>
+      </div>
+    </header>
+
+    <main class="screen-body">
+      <div class="library-header">
+        <button type="button" id="btn-new" class="btn btn-primary">+ Novo esboço</button>
+      </div>
+      <ul id="sketch-list" class="sketch-list" aria-label="Esboços salvos"></ul>
+      <p id="empty-state" class="empty-state" hidden>Nenhum esboço ainda. Crie o primeiro!</p>
+    </main>
+  </section>
+
+  <!-- ==================== TELA: EDITOR ==================== -->
+  <section id="screen-editor" class="screen" data-screen="editor">
+    <header class="topbar">
+      <button type="button" class="btn btn-small btn-back" data-back-to="library" title="Voltar">← Voltar</button>
+      <h1>Editar esboço</h1>
+      <button type="button" id="btn-save" class="btn btn-primary btn-small">Salvar</button>
+    </header>
+
+    <main class="screen-body editor-body">
+      <label class="field">
+        <span class="field-label">Título do discurso</span>
+        <input type="text" id="edit-title" maxlength="120" placeholder="Ex.: Discurso de formatura">
+      </label>
+
+      <div class="field">
+        <span class="field-label">Seções</span>
+        <div id="sections-container" class="sections-container" aria-live="polite"></div>
+        <button type="button" id="btn-add-section" class="btn btn-small btn-secondary">+ Adicionar seção</button>
+      </div>
+
+      <div class="total-time">
+        Tempo total: <strong id="edit-total">00:00</strong>
+      </div>
+    </main>
+  </section>
+
+  <!-- ==================== TELA: TRIBUNA ==================== -->
+  <section id="screen-tribuna" class="screen tribuna" data-screen="tribuna">
+    <!-- Wake-lock silencioso (fallback) e controles de fonte -->
+    <header class="tribuna-top">
+      <div class="font-controls">
+        <button type="button" id="font-dec" class="btn font-btn" title="Diminuir fonte">A-</button>
+        <button type="button" id="font-inc" class="btn font-btn" title="Aumentar fonte">A+</button>
+      </div>
+    </header>
+
+    <!-- Barra/borda superior discreta com cronômetros -->
+    <div class="tribuna-strip" id="tribuna-strip">
+      <div class="strip-block strip-current">
+        <span class="strip-label">Seção atual</span>
+        <span class="strip-value" id="strip-section-name">—</span>
+        <span class="strip-timer" id="strip-section-timer">00:00:00</span>
+      </div>
+      <div class="strip-block strip-pace" id="strip-pace-block">
+        <span class="strip-label">Ritmo</span>
+        <span class="strip-value" id="strip-pace-text">normal</span>
+      </div>
+      <div class="strip-block strip-total">
+        <span class="strip-label">Total restante</span>
+        <span class="strip-value" id="strip-total-rest">00:00</span>
+      </div>
+    </div>
+
+    <main class="tribuna-body" id="tribuna-body">
+      <div class="block-content" id="block-content"></div>
+    </main>
+
+    <!-- Prévia discreta do próximo bloco no rodapé (fixa, sempre visível) -->
+    <footer class="next-preview" id="next-preview" hidden>
+      <span class="next-label">Próximo:</span>
+      <span id="next-name">—</span>
+    </footer>
+
+    <!-- Controles grandes na base -->
+    <div class="tribuna-controls">
+      <div class="controls-row">
+        <button type="button" id="btn-prev-section" class="btn big-btn" title="Seção anterior">◀</button>
+        <button type="button" id="btn-playpause" class="btn big-btn play-btn" title="Iniciar/Pausar">▶</button>
+        <button type="button" id="btn-next-section" class="btn big-btn" title="Próxima seção">▶</button>
+      </div>
+      <div class="controls-row controls-second">
+        <button type="button" id="btn-restart" class="btn small-btn" title="Reiniciar tudo">Reiniciar</button>
+        <button type="button" id="btn-sections-drawer" class="btn small-btn" title="Ver outras seções">Seções</button>
+        <button type="button" id="btn-exit-tribuna-bottom" class="btn small-btn" title="Sair do Modo Tribuna">Sair</button>
+      </div>
+    </div>
+
+    <!-- Gaveta de seções (olhar adiante sem atrapalhar) -->
+    <aside id="sections-drawer" class="sections-drawer" hidden>
+      <header class="drawer-header">
+        <span>Seções</span>
+        <button type="button" class="btn btn-small" id="drawer-close" title="Fechar">✕</button>
+      </header>
+      <ul id="drawer-list" class="drawer-list"></ul>
+    </aside>
+  </section>
+
+  <script type="module" src="js/storage.js"></script>
+  <script type="module" src="js/timer.js"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
